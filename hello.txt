@@ -1,0 +1,25 @@
+# 1) Create folder and file
+New-Item -ItemType Directory -Path "$HOME\LocalRepoProject" -Force | Out-Null
+Set-Location "$HOME\LocalRepoProject"
+"Hello, Git and GitHub!" | Out-File -FilePath "hello.txt" -Encoding utf8
+
+# 2) Initialize Git
+git init
+
+# (First time only) set your Git identity
+git config user.name "Your Name"
+git config user.email "you@example.com"
+
+# 3) Stage and commit
+git add hello.txt
+git commit -m "Add hello.txt with greeting"
+
+# 4) Use 'main' as default branch
+git branch -M main
+
+# 5) Connect to the empty GitHub repo you just created
+#    Replace the placeholder below with your actual repo URL from GitHub
+git remote add origin <REPOSITORY-URL>
+
+# 6) Push to GitHub
+git push -u origin main
